@@ -377,6 +377,52 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #e0a384;
     }
+
+    /* Romantic Double-beat Heartbeat Pulse Animation */
+    @keyframes romanticHeartbeat {
+      0% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 18px rgba(225, 29, 72, 0.45)) drop-shadow(0 0 35px rgba(224, 163, 132, 0.25));
+      }
+      14% {
+        transform: scale(1.05);
+        filter: drop-shadow(0 0 30px rgba(225, 29, 72, 0.85)) drop-shadow(0 0 60px rgba(224, 163, 132, 0.5));
+      }
+      28% {
+        transform: scale(1.01);
+        filter: drop-shadow(0 0 20px rgba(225, 29, 72, 0.5));
+      }
+      42% {
+        transform: scale(1.07);
+        filter: drop-shadow(0 0 35px rgba(225, 29, 72, 0.9)) drop-shadow(0 0 70px rgba(224, 163, 132, 0.6));
+      }
+      70% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 18px rgba(225, 29, 72, 0.45));
+      }
+      100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 18px rgba(225, 29, 72, 0.45));
+      }
+    }
+
+    .heart-beating-glow {
+      animation: romanticHeartbeat 2.5s ease-in-out infinite;
+      transform-origin: center center;
+    }
+
+    /* Floating Love Badges Animation */
+    @keyframes floatingLoveBadge {
+      0%, 100% {
+        transform: translate(-50%, -50%) translateY(0px) scale(1);
+      }
+      50% {
+        transform: translate(-50%, -50%) translateY(-5px) scale(1.04);
+      }
+    }
+    .floating-love-badge {
+      animation: floatingLoveBadge 3.8s ease-in-out infinite;
+    }
   </style>
 </head>
 <body class="relative min-h-screen text-ivory-100 antialiased selection:bg-wine-600 selection:text-ivory-100">
@@ -1082,74 +1128,139 @@
   <!-- ==================================================== -->
   <!-- FULLSCREEN HEART OF "I LOVE YOU" IN WORLD LANGUAGES  -->
   <!-- ==================================================== -->
-  <div id="world-love-screen" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-cherry/95 backdrop-blur-2xl opacity-0 pointer-events-none transition-all duration-700 overscroll-contain select-none" role="dialog" aria-modal="true" aria-label="شكل قلب بكلمة بحبك بكل لغات العالم">
+  <div id="world-love-screen" class="hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-[#0d0107]/95 backdrop-blur-2xl opacity-0 pointer-events-none transition-all duration-700 select-none overflow-hidden" role="dialog" aria-modal="true" aria-label="شكل قلب بكلمة بحبك بكل لغات العالم">
     
-    <!-- Ambient Floating Orbs -->
-    <div class="absolute inset-0 overflow-hidden pointer-events-none">
-      <div class="absolute top-1/4 left-1/4 w-80 sm:w-96 h-80 sm:h-96 bg-wine-600/25 rounded-full blur-3xl animate-pulse"></div>
-      <div class="absolute bottom-1/4 right-1/4 w-80 sm:w-96 h-80 sm:h-96 bg-roseGold/20 rounded-full blur-3xl animate-pulse" style="animation-delay: 2s;"></div>
+    <!-- Dynamic Ambient Particles Canvas (Floating mini hearts & stardust) -->
+    <canvas id="world-heart-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Ambient Glowing Pulsing Auras -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none z-0">
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] h-[340px] sm:w-[540px] sm:h-[540px] rounded-full bg-wine-600/30 blur-[100px] animate-pulse"></div>
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[240px] h-[240px] sm:w-[380px] sm:h-[380px] rounded-full bg-roseGold/20 blur-[80px]" style="animation: pulse 3s infinite alternate;"></div>
     </div>
 
     <!-- Top Action Bar -->
-    <div class="absolute top-4 inset-x-4 max-w-5xl mx-auto flex items-center justify-between z-30 pointer-events-auto">
-      <div class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-wine-950/85 border border-roseGold/40 text-roseGold text-xs sm:text-sm font-bold shadow-xl backdrop-blur-md">
-        <span>🌍</span>
+    <div class="absolute top-3 inset-x-3 sm:top-5 sm:inset-x-6 max-w-5xl mx-auto flex items-center justify-between z-30 pointer-events-auto">
+      <div class="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-wine-950/85 border border-roseGold/40 text-roseGold text-xs sm:text-sm font-bold shadow-xl backdrop-blur-md">
+        <span class="animate-spin text-sm" style="animation-duration: 6s;">🌍</span>
         <span>بكل لغات العالم.. بحبك</span>
-        <span>💖</span>
+        <span class="animate-pulse">💖</span>
       </div>
-      <button onclick="closeWorldLoveScreen()" class="text-ivory-100 bg-white/10 hover:bg-white/25 rounded-full w-10 h-10 flex items-center justify-center text-xl transition-all border border-white/20 focus:outline-none" title="إغلاق (Esc)" aria-label="إغلاق">
+      <button onclick="closeWorldLoveScreen()" class="text-ivory-100 bg-white/10 hover:bg-white/25 rounded-full w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center text-lg sm:text-xl transition-all border border-white/20 focus:outline-none" title="إغلاق (Esc)" aria-label="إغلاق">
         ✕
       </button>
     </div>
 
-    <!-- Main Heart Display Area -->
-    <div class="relative w-full max-w-3xl flex flex-col items-center justify-center pointer-events-auto" onclick="event.stopPropagation()">
+    <!-- Main Heart Experience Stage -->
+    <div class="relative w-full max-w-2xl flex flex-col items-center justify-center pointer-events-auto z-10 px-2 my-auto" onclick="handleHeartStageClick(event)">
       
-      <!-- Interactive Heart Words Cloud Wrapper -->
-      <div id="heart-words-wrapper" class="relative w-[340px] h-[340px] sm:w-[520px] sm:h-[520px] md:w-[600px] md:h-[600px] flex items-center justify-center my-auto">
+      <!-- Beating Heart Main Container -->
+      <div id="heart-beating-wrapper" class="relative w-[340px] h-[340px] sm:w-[480px] sm:h-[480px] md:w-[540px] md:h-[540px] flex items-center justify-center heart-beating-glow select-none">
         
-        <!-- SVG Heart Subtle Glow Track -->
-        <svg viewBox="0 0 500 500" class="absolute inset-0 w-full h-full pointer-events-none drop-shadow-[0_0_35px_rgba(224,163,132,0.35)]">
-          <path d="M 250,425 C 130,325 35,245 35,145 C 35,75 88,30 160,30 C 205,30 238,55 250,85 C 262,55 295,30 340,30 C 412,30 465,75 465,145 C 465,245 370,325 250,425 Z" 
-                fill="rgba(42, 6, 21, 0.45)" 
-                stroke="url(#heartWordGoldGrad)" 
-                stroke-width="2" 
-                stroke-dasharray="6 6" />
+        <!-- Symmetrical SVG Glowing Heart with Flowing TextPath Ribbon -->
+        <svg viewBox="0 0 600 600" class="absolute inset-0 w-full h-full overflow-visible drop-shadow-[0_0_35px_rgba(225,29,72,0.6)]">
           <defs>
-            <linearGradient id="heartWordGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#f5d3c3" />
-              <stop offset="50%" stop-color="#e0a384" />
-              <stop offset="100%" stop-color="#9c5938" />
+            <!-- Glowing Neon Gradient for Heart Outline -->
+            <linearGradient id="heartNeonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fda4af" />
+              <stop offset="30%" stop-color="#f43f5e" />
+              <stop offset="70%" stop-color="#be123c" />
+              <stop offset="100%" stop-color="#fb7185" />
             </linearGradient>
+
+            <!-- Warm Royal Gold Gradient for Words -->
+            <linearGradient id="heartWordGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fffdfa" />
+              <stop offset="50%" stop-color="#f5d3c3" />
+              <stop offset="100%" stop-color="#e0a384" />
+            </linearGradient>
+
+            <!-- Radial Glow Fill inside Heart Chamber -->
+            <radialGradient id="heartChamberFill" cx="50%" cy="45%" r="55%">
+              <stop offset="0%" stop-color="#881337" stop-opacity="0.38" />
+              <stop offset="55%" stop-color="#4c0519" stop-opacity="0.55" />
+              <stop offset="100%" stop-color="#14020a" stop-opacity="0.82" />
+            </radialGradient>
+
+            <!-- Authentic Neon Glow Filter -->
+            <filter id="neonGlowFilter" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+              <feMerge>
+                <feMergeNode in="coloredBlur"/>
+                <feMergeNode in="coloredBlur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+
+            <!-- Symmetrical Cubic Bézier Heart Path -->
+            <path id="heartPerimeterTrack" d="M 300,510 C 150,400 60,290 60,190 C 60,100 140,60 220,60 C 265,60 290,100 300,140 C 310,100 335,60 380,60 C 460,60 540,100 540,190 C 540,290 450,400 300,510 Z" />
           </defs>
+
+          <!-- Heart Background Chamber Fill -->
+          <use href="#heartPerimeterTrack" fill="url(#heartChamberFill)" />
+
+          <!-- Outer Pulsing Neon Stroke -->
+          <use href="#heartPerimeterTrack" fill="none" stroke="url(#heartNeonGrad)" stroke-width="3.5" filter="url(#neonGlowFilter)" opacity="0.85" />
+
+          <!-- Inner Delicate Dashed Track -->
+          <use href="#heartPerimeterTrack" fill="none" stroke="#f5d3c3" stroke-width="1.2" stroke-dasharray="4 6" opacity="0.45" />
+
+          <!-- Flowing Glowing Text Ribbon Along the Heart Perimeter -->
+          <text font-family="'Cairo', sans-serif" font-size="12" font-weight="bold" fill="url(#heartWordGoldGrad)" letter-spacing="1.5" class="drop-shadow-[0_0_8px_rgba(253,164,175,0.8)]">
+            <textPath href="#heartPerimeterTrack" startOffset="0%">
+              <animate attributeName="startOffset" from="0%" to="-100%" dur="42s" repeatCount="indefinite" />
+              💖 I LOVE YOU • JE T'AIME • TE AMO • TI AMO • SENI SEVIYORUM • ICH LIEBE DICH • EU TE AMO • 사랑해 • 愛してる • 我爱你 • KOCHAM CIĘ • MAHAL KITA • TE IUBESC • MINÄ RAKASTAN SINUA • YA TEBYA LYUBLYU • VOLIM TE • ALOHA WAU IĀ 'OE • SZERETLEK • MILUJI TĚ • DOOSTAT DARAM • JAG ÄLSKAR DIG 💖 I LOVE YOU • JE T'AIME • TE AMO • TI AMO • SENI SEVIYORUM • ICH LIEBE DICH • EU TE AMO • 사랑해 • 愛してる • 我爱你 • KOCHAM CIĘ • MAHAL KITA • TE IUBESC • MINÄ RAKASTAN SINUA • YA TEBYA LYUBLYU • VOLIM TE • ALOHA WAU IĀ 'OE • SZERETLEK • MILUJI TĚ • DOOSTAT DARAM • JAG ÄLSKAR DIG 💖
+            </textPath>
+          </text>
         </svg>
 
-        <!-- Positioned Love Words in All Languages (Rendered dynamically) -->
-        <div id="heart-words-container" class="absolute inset-0 pointer-events-auto"></div>
+        <!-- Positioned Floating Language Badges (Inside Heart Lobes & Flanks) -->
+        <div id="heart-badges-container" class="absolute inset-0 pointer-events-auto">
+          <!-- Rendered dynamically by JavaScript with zero overlap and soft floating motion -->
+        </div>
 
-        <!-- Heart Centerpiece Message -->
-        <div class="relative z-20 text-center px-4 py-3.5 sm:px-6 sm:py-4 rounded-3xl bg-wine-950/90 backdrop-blur-md border border-roseGold/50 shadow-2xl animate-pulse max-w-[220px] sm:max-w-[300px] select-none pointer-events-none">
-          <div class="text-xl sm:text-3xl md:text-4xl font-bold font-serif text-ivory-100 drop-shadow-[0_0_15px_rgba(244,63,94,0.9)] leading-tight">
-            بحبك يا جوجتي 💖
+        <!-- Royal Centerpiece Card -->
+        <div class="relative z-20 text-center px-5 py-3 sm:px-7 sm:py-4 rounded-3xl bg-wine-950/92 backdrop-blur-xl border border-roseGold/60 shadow-[0_0_35px_rgba(225,29,72,0.6)] max-w-[260px] sm:max-w-[340px] w-full select-none pointer-events-none mt-[-10px] sm:mt-[-15px]">
+          <div class="text-xl sm:text-2xl md:text-3xl font-bold font-serif text-ivory-100 drop-shadow-[0_0_15px_rgba(244,63,94,0.95)] leading-tight flex items-center justify-center gap-2 whitespace-nowrap">
+            <span class="animate-bounce text-2xl sm:text-3xl">❤️‍🔥</span>
+            <span>بحبك يا جوجتي</span>
           </div>
-          <p class="text-[10px] sm:text-xs text-roseGold font-semibold mt-1 tracking-wide">
+          <p class="text-[10px] sm:text-xs text-roseGold font-semibold mt-1 tracking-wide whitespace-nowrap">
             بكل لغات العالم.. وإلى الأبد ♾️✨
           </p>
+        </div>
+
+        <!-- Interactive Live Love Translator Capsule (Directly below Centerpiece) -->
+        <div id="love-translator-card" class="absolute z-20 bottom-12 sm:bottom-16 inset-x-4 max-w-[260px] sm:max-w-[310px] mx-auto px-3 py-1.5 sm:py-2 rounded-full bg-gradient-to-r from-wine-900/90 via-wine-950/95 to-wine-900/90 border border-roseGold/50 shadow-xl backdrop-blur-md flex items-center justify-between gap-1.5 cursor-pointer hover:border-roseGold hover:scale-105 active:scale-95 transition-all pointer-events-auto" onclick="handleTranslatorClick(event)" title="اضغطي للاستكشاف أو التبديل 💖">
+          <button onclick="prevWorldLang(event)" class="text-roseGold hover:text-white px-1.5 py-0.5 rounded-full hover:bg-white/10 text-xs sm:text-sm transition-colors focus:outline-none" title="اللغة السابقة">‹</button>
+          
+          <div id="translator-content" class="flex-1 text-center truncate px-1">
+            <div class="flex items-center justify-center gap-1.5">
+              <span id="trans-flag" class="text-xs sm:text-sm">🇫🇷</span>
+              <span id="trans-lang" class="text-[10px] sm:text-xs text-roseGold font-bold">الفرنسية:</span>
+              <span id="trans-word" class="text-[11px] sm:text-xs text-ivory-100 font-bold tracking-wide">Je t'aime</span>
+            </div>
+            <div id="trans-note" class="text-[9px] sm:text-[10px] text-roseGold-light/80 font-medium truncate mt-0.5">
+              جو تيم — لغة الرومانسية 💖
+            </div>
+          </div>
+
+          <button onclick="nextWorldLang(event)" class="text-roseGold hover:text-white px-1.5 py-0.5 rounded-full hover:bg-white/10 text-xs sm:text-sm transition-colors focus:outline-none" title="اللغة التالية">›</button>
         </div>
 
       </div>
 
       <!-- Toast for Tapped Language -->
-      <div id="heart-word-toast" class="opacity-0 transition-opacity duration-300 text-xs sm:text-sm font-bold text-ivory-100 bg-wine-900/90 px-4 py-1.5 rounded-full border border-roseGold/40 shadow-lg mb-3 pointer-events-none">
+      <div id="heart-word-toast" class="opacity-0 transition-opacity duration-300 text-xs sm:text-sm font-bold text-ivory-100 bg-wine-900/95 px-4 py-1.5 rounded-full border border-roseGold/50 shadow-2xl mb-2 pointer-events-none z-30">
         بحبك 💖
       </div>
 
-      <!-- Bottom Controls -->
-      <div class="flex items-center justify-center gap-3 flex-wrap z-30">
-        <button onclick="closeWorldLoveScreen()" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-wine-700 via-wine-600 to-roseGold-deep text-ivory-100 font-bold text-xs sm:text-sm shadow-xl hover:scale-105 active:scale-95 transition-all border border-roseGold/40">
+      <!-- Bottom Navigation Buttons -->
+      <div class="flex items-center justify-center gap-2.5 sm:gap-3 flex-wrap z-30 mt-1 sm:mt-2">
+        <button onclick="closeWorldLoveScreen()" class="px-5 py-2 sm:px-6 sm:py-2.5 rounded-full bg-gradient-to-r from-wine-700 via-wine-600 to-roseGold-deep text-ivory-100 font-bold text-xs sm:text-sm shadow-xl hover:scale-105 active:scale-95 transition-all border border-roseGold/40 inline-flex items-center gap-1.5">
           <span>العودة للموقع 🌸</span>
         </button>
-        <button onclick="readLetterAgain()" class="px-5 py-2.5 rounded-full bg-wine-900/80 hover:bg-wine-800 text-roseGold font-semibold text-xs sm:text-sm border border-roseGold/30 transition-all">
+        <button onclick="readLetterAgain()" class="px-4 py-2 sm:px-5 sm:py-2.5 rounded-full bg-wine-900/80 hover:bg-wine-800 text-roseGold font-semibold text-xs sm:text-sm border border-roseGold/30 transition-all inline-flex items-center gap-1.5">
           <span>💌 قراءة الرسالة مرة أخرى</span>
         </button>
       </div>
@@ -1905,114 +2016,175 @@
     }
 
     /* ===================================================
-       9. WORLD LOVE HEART SCREEN ENGINE ("بحبك" بكل اللغات)
+       9. CINEMATIC WORLD LOVE HEART ENGINE ("بحبك" بكل اللغات)
        =================================================== */
-    const worldLoveWords = [
-      { text: "بحبك", lang: "عربي" },
-      { text: "أحبك", lang: "فصحى" },
-      { text: "I Love You", lang: "English" },
-      { text: "Je t'aime", lang: "Français" },
-      { text: "Te amo", lang: "Español" },
-      { text: "Ti amo", lang: "Italiano" },
-      { text: "Ich liebe dich", lang: "Deutsch" },
-      { text: "Eu te amo", lang: "Português" },
-      { text: "Seni seviyorum", lang: "Türkçe" },
-      { text: "Я тебя люблю", lang: "Русский" },
-      { text: "사랑해", lang: "한국어" },
-      { text: "愛してる", lang: "日本語" },
-      { text: "我爱你", lang: "中文" },
-      { text: "Σ' αγαπώ", lang: "Ελληνικά" },
-      { text: "Ik hou van jou", lang: "Nederlands" },
-      { text: "Kocham cię", lang: "Polski" },
-      { text: "Jag älskar dig", lang: "Svenska" },
-      { text: "Mahal kita", lang: "Tagalog" },
-      { text: "Anh yêu em", lang: "Tiếng Việt" },
-      { text: "Miluji tě", lang: "Čeština" },
-      { text: "Szeretlek", lang: "Magyar" },
-      { text: "Te iubesc", lang: "Română" },
-      { text: "Jeg elsker deg", lang: "Norsk" },
-      { text: "Minä rakastan sinua", lang: "Suomi" },
-      { text: "Nakupenda", lang: "Kiswahili" },
-      { text: "Aku cinta kamu", lang: "Bahasa Indonesia" },
-      { text: "Я тебе кохаю", lang: "Українська" },
-      { text: "T'estimo", lang: "Català" },
-      { text: "Aloha wau iā 'oe", lang: "Hawaiian" },
-      { text: "دوستت دارم", lang: "فارسی" },
-      { text: "Obicham te", lang: "Български" },
-      { text: "Volim te", lang: "Hrvatski" },
-      { text: "Te quiero", lang: "Español" },
-      { text: "Mon amour", lang: "Français" },
-      { text: "Amore mio", lang: "Italiano" },
-      { text: "بحبك أوي", lang: "مصري" },
-      { text: "يا نبض قلبي", lang: "عربي" },
-      { text: "يا روحي", lang: "عربي" },
-      { text: "يا عيوني", lang: "عربي" },
-      { text: "يا نور عيني", lang: "عربي" },
-      { text: "Soulmate", lang: "English" },
-      { text: "Forever & Always", lang: "English" },
-      { text: "أميرتي", lang: "عربي" },
-      { text: "أجمل صدفة", lang: "عربي" }
+    const worldLoveData = [
+      { text: "بحبك", lang: "المصرية", flag: "🇪🇬", pron: "Bahebbek", note: "من كل قلبي وعمري كله" },
+      { text: "أحبكِ", lang: "العربية الفصحى", flag: "🇸🇦", pron: "Uhibbuki", note: "حب أبدي لا ينتهي" },
+      { text: "I Love You", lang: "الإنجليزية", flag: "🇬🇧", pron: "آي لاف يو", note: "Forever & Always" },
+      { text: "Je t'aime", lang: "الفرنسية", flag: "🇫🇷", pron: "جو تيم", note: "لغة الرومانسية" },
+      { text: "Te amo", lang: "الإسبانية", flag: "🇪🇸", pron: "تي آمو", note: "بكل شغف" },
+      { text: "Ti amo", lang: "الإيطالية", flag: "🇮🇹", pron: "تي آمو", note: "من أعماق الروح" },
+      { text: "Ich liebe dich", lang: "الألمانية", flag: "🇩🇪", pron: "إيش ليبا ديش", note: "حب راسخ وقوي" },
+      { text: "Seni seviyorum", lang: "التركية", flag: "🇹🇷", pron: "سيني سيفيوروم", note: "يا روح قلبي" },
+      { text: "Eu te amo", lang: "البرتغالية", flag: "🇵🇹", pron: "إيو تشي آمو", note: "دائماً وإلى الأبد" },
+      { text: "Я тебя люблю", lang: "الروسية", flag: "🇷🇺", pron: "يا تيبيا ليوبليو", note: "حب دافئ في كل الفصول" },
+      { text: "사랑해", lang: "الكورية", flag: "🇰🇷", pron: "سارانغهي (Saranghae)", note: "حب كالأفلام" },
+      { text: "愛してる", lang: "اليابانية", flag: "🇯🇵", pron: "آيشيتيرو (Aishiteru)", note: "أحبك بصدق" },
+      { text: "我爱你", lang: "الصينية", flag: "🇨🇳", pron: "وو آي ني (Wo Ai Ni)", note: "حب لا ينتهي" },
+      { text: "Σ' αγαπώ", lang: "اليونانية", flag: "🇬🇷", pron: "سِـ أغابو", note: "حب كالأساطير" },
+      { text: "Ik hou van jou", lang: "الهولندية", flag: "🇳🇱", pron: "إك هاو فان ياو", note: "بصدق تام" },
+      { text: "Kocham cię", lang: "البولندية", flag: "🇵🇱", pron: "كوخام تشي", note: "حب حقيقي" },
+      { text: "Jag älskar dig", lang: "السويدية", flag: "🇸🇪", pron: "ياغ إلسكار ديغ", note: "نور حياتي" },
+      { text: "Mahal kita", lang: "الفلبينية", flag: "🇵🇭", pron: "ماهال كيتا", note: "يا أغلى ما عندي" },
+      { text: "Anh yêu em", lang: "الفيتنامية", flag: "🇻🇳", pron: "آن إيو إم", note: "إلى ما لا نهاية" },
+      { text: "Miluji tě", lang: "التشيكية", flag: "🇨🇿", pron: "ميلويي تشيه", note: "من كل قلبي" },
+      { text: "Szeretlek", lang: "المجرية", flag: "🇭🇺", pron: "سيريتليك", note: "حب لا ينتهي" },
+      { text: "Te iubesc", lang: "الرومانية", flag: "🇷🇴", pron: "تي يوبيسك", note: "أنتِ قدري" },
+      { text: "Jeg elsker deg", lang: "النرويجية", flag: "🇳🇴", pron: "ياغ إلسكر داي", note: "ضحكة أيامي" },
+      { text: "Minä rakastan sinua", lang: "الفنلندية", flag: "🇫🇮", pron: "مينا راكستان سينوا", note: "دفء شتائي" },
+      { text: "Nakupenda", lang: "السواحيلية", flag: "🇰🇪", pron: "ناكوبيندا", note: "يا نبض الحياة" },
+      { text: "Aku cinta kamu", lang: "الإندونيسية", flag: "🇮🇩", pron: "أكو شينتا كامو", note: "كل عمري" },
+      { text: "Я тебе кохаю", lang: "الأوكرانية", flag: "🇺🇦", pron: "يا تيبي كوكخايو", note: "أجمل صدفة" },
+      { text: "T'estimo", lang: "الكتالونية", flag: "🇪🇸", pron: "تستيمو", note: "بكل إحساس" },
+      { text: "Aloha wau iā 'oe", lang: "الهاوايية", flag: "🌺", pron: "ألوها فاو إيا أوي", note: "شمس أيامي" },
+      { text: "دوستت دارم", lang: "الفارسية", flag: "🇮🇷", pron: "دوستات دارام", note: "يا روحي العزيزة" },
+      { text: "Obicham te", lang: "البلغارية", flag: "🇧🇬", pron: "أوبيتشام تي", note: "نور عيوني" },
+      { text: "Volim te", lang: "الكرواتية", flag: "🇭🇷", pron: "فوليم تي", note: "أميرتي الأولى" },
+      { text: "Te quiero", lang: "الإسبانية اللاتينية", flag: "🇲🇽", pron: "تي كييرو", note: "أحبك وأريدك دائماً" },
+      { text: "Mon amour", lang: "الفرنسية", flag: "🇫🇷", pron: "مون آمور", note: "حبي الأبدي" },
+      { text: "Amore mio", lang: "الإيطالية", flag: "🇮🇹", pron: "أموري ميو", note: "حبيبي ونصفي الثاني" },
+      { text: "يا نبض قلبي", lang: "العربية", flag: "💖", pron: "يا نبض قلبي", note: "اللي عايش بيه" },
+      { text: "يا روحي", lang: "العربية", flag: "✨", pron: "يا روحي", note: "أقرب إنسانة ليا" },
+      { text: "يا عيوني", lang: "العربية", flag: "👀", pron: "يا عيوني", note: "اللي بشوف بيها الدنيا" },
+      { text: "يا نور عيني", lang: "العربية", flag: "🌟", pron: "يا نور عيني", note: "اللي منور طريقي" },
+      { text: "Soulmate", lang: "الإنجليزية", flag: "💍", pron: "سول ميت", note: "توأم روحي" },
+      { text: "Forever & Always", lang: "الإنجليزية", flag: "♾️", pron: "فورإيفر آند أولويز", note: "معاً لآخر العمر" },
+      { text: "أميرتي", lang: "العربية", flag: "👑", pron: "أميرتي", note: "أجمل ملكة في عيوني" },
+      { text: "أجمل صدفة", lang: "العربية", flag: "🌸", pron: "أجمل صدفة", note: "بدأت بيها أحلى حياة" }
+    ];
+
+    // Carefully calibrated internal constellation badges with guaranteed clearance (no overlap)
+    const constellationBadges = [
+      { text: "Je t'aime", flag: "🇫🇷", lang: "الفرنسية", left: 26, top: 16, delay: 0 },
+      { text: "Te amo", flag: "🇪🇸", lang: "الإسبانية", left: 39, top: 23, delay: 0.8 },
+      { text: "Ti amo", flag: "🇮🇹", lang: "الإيطالية", left: 16, top: 27, delay: 1.6 },
+      { text: "Ich liebe dich", flag: "🇩🇪", lang: "الألمانية", left: 74, top: 16, delay: 0.4 },
+      { text: "Seni seviyorum", flag: "🇹🇷", lang: "التركية", left: 61, top: 23, delay: 1.2 },
+      { text: "Я тебя люблю", flag: "🇷🇺", lang: "الروسية", left: 84, top: 27, delay: 2.0 },
+      { text: "사랑해", flag: "🇰🇷", lang: "الكورية", left: 14, top: 43, delay: 0.6 },
+      { text: "Eu te amo", flag: "🇵🇹", lang: "البرتغالية", left: 18, top: 59, delay: 1.4 },
+      { text: "愛してる", flag: "🇯🇵", lang: "اليابانية", left: 86, top: 43, delay: 1.0 },
+      { text: "Σ' αγαπώ", flag: "🇬🇷", lang: "اليونانية", left: 82, top: 59, delay: 1.8 },
+      { text: "我爱你", flag: "🇨🇳", lang: "الصينية", left: 36, top: 73, delay: 0.5 },
+      { text: "Mahal kita", flag: "🇵🇭", lang: "الفلبينية", left: 64, top: 73, delay: 1.3 },
+      { text: "💖 يا نبض قلبي", flag: "✨", lang: "العربية", left: 50, top: 82, delay: 0.9 }
     ];
 
     let isWorldLoveScreenOpen = false;
-    let heartWordsRendered = false;
+    let heartBadgesRendered = false;
+    let currentTransIdx = 0;
+    let transCycleTimer = null;
+    let worldCanvasAnimId = null;
 
-    function renderHeartWords() {
-      if (heartWordsRendered) return;
-      const container = document.getElementById('heart-words-container');
+    function renderHeartBadges() {
+      if (heartBadgesRendered) return;
+      const container = document.getElementById('heart-badges-container');
       if (!container) return;
-      heartWordsRendered = true;
+      heartBadgesRendered = true;
       container.innerHTML = '';
 
-      const totalWords = worldLoveWords.length;
-      const colors = ['#ffffff', '#f5d3c3', '#fda4af', '#fbcfe8', '#fecdd3', '#e0a384'];
+      const colors = ['#f5d3c3', '#fda4af', '#fbcfe8', '#fecdd3', '#ffffff', '#e0a384'];
 
-      worldLoveWords.forEach((item, index) => {
-        let R, t;
-        if (index < 24) {
-          R = 43;
-          t = index * (2 * Math.PI / 24);
-        } else if (index < 38) {
-          R = 29;
-          t = (index - 24) * (2 * Math.PI / 14);
-        } else {
-          R = 18;
-          t = (index - 38) * (2 * Math.PI / (totalWords - 38));
-        }
+      constellationBadges.forEach((badge, idx) => {
+        const badgeEl = document.createElement('button');
+        const color = colors[idx % colors.length];
+        badgeEl.className = 'absolute floating-love-badge px-2 py-1 sm:px-2.5 sm:py-1 rounded-full bg-wine-950/75 border border-roseGold/35 hover:border-roseGold hover:scale-125 hover:z-30 transition-all duration-300 text-[10px] sm:text-xs font-bold shadow-md cursor-pointer flex items-center gap-1 select-none focus:outline-none';
+        badgeEl.style.left = `${badge.left}%`;
+        badgeEl.style.top = `${badge.top}%`;
+        badgeEl.style.color = color;
+        badgeEl.style.animationDelay = `${badge.delay}s`;
+        badgeEl.title = `${badge.lang}: ${badge.text}`;
 
-        // Heart Parametric Equation:
-        // x = 16 * sin^3(t)
-        // y = -(13*cos(t) - 5*cos(2t) - 2*cos(3t) - cos(4t))
-        const x = 16 * Math.pow(Math.sin(t), 3);
-        const y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+        badgeEl.innerHTML = `<span>${badge.flag}</span><span>${badge.text}</span>`;
 
-        // Normalize and position:
-        const left = 50 + (x / 16) * R * 0.95;
-        const top = 48 + ((y + 2) / 16) * R * 0.95;
-
-        const color = colors[index % colors.length];
-        const delay = (index * 0.12).toFixed(2);
-
-        const wordEl = document.createElement('div');
-        wordEl.className = 'absolute cursor-pointer transition-all duration-300 font-bold select-none drop-shadow-md hover:scale-135 hover:z-30 hover:drop-shadow-[0_0_12px_#fff]';
-        wordEl.style.left = `${left.toFixed(2)}%`;
-        wordEl.style.top = `${top.toFixed(2)}%`;
-        wordEl.style.transform = 'translate(-50%, -50%)';
-        wordEl.style.color = color;
-        wordEl.style.fontSize = R > 35 ? 'clamp(10px, 2.2vw, 15px)' : 'clamp(9px, 1.8vw, 13px)';
-        wordEl.style.animation = `pulse 3s ease-in-out ${delay}s infinite alternate`;
-
-        wordEl.textContent = item.text;
-        wordEl.title = `${item.lang}: ${item.text}`;
-
-        wordEl.addEventListener('click', (e) => {
-          e.stopPropagation();
-          showHeartWordToast(`${item.text} — ${item.lang} 💖`);
-          shootConfetti(45);
+        badgeEl.addEventListener('click', (e) => {
+          selectConstellationBadge(badge, e);
         });
 
-        container.appendChild(wordEl);
+        container.appendChild(badgeEl);
       });
+    }
+
+    function selectConstellationBadge(badge, e) {
+      if (e) e.stopPropagation();
+      showHeartWordToast(`${badge.flag} ${badge.text} — ${badge.lang} 💖`);
+      if (e && e.clientX) {
+        spawnHeartExplosion(e.clientX, e.clientY);
+      } else {
+        shootConfetti(40);
+      }
+
+      const matchIdx = worldLoveData.findIndex(item => item.text === badge.text || item.lang === badge.lang);
+      if (matchIdx !== -1) {
+        currentTransIdx = matchIdx;
+        updateTranslatorUI();
+        resetTransTimer();
+      }
+    }
+
+    function updateTranslatorUI() {
+      const item = worldLoveData[currentTransIdx];
+      const flagEl = document.getElementById('trans-flag');
+      const langEl = document.getElementById('trans-lang');
+      const wordEl = document.getElementById('trans-word');
+      const noteEl = document.getElementById('trans-note');
+
+      if (!wordEl) return;
+
+      const container = document.getElementById('translator-content');
+      if (container) {
+        container.classList.add('opacity-0', 'scale-95');
+        setTimeout(() => {
+          flagEl.textContent = item.flag;
+          langEl.textContent = item.lang + ':';
+          wordEl.textContent = item.text;
+          noteEl.textContent = `${item.pron} — ${item.note} 💖`;
+          container.classList.remove('opacity-0', 'scale-95');
+        }, 150);
+      }
+    }
+
+    function nextWorldLang(e) {
+      if (e) e.stopPropagation();
+      currentTransIdx = (currentTransIdx + 1) % worldLoveData.length;
+      updateTranslatorUI();
+      resetTransTimer();
+    }
+
+    function prevWorldLang(e) {
+      if (e) e.stopPropagation();
+      currentTransIdx = (currentTransIdx - 1 + worldLoveData.length) % worldLoveData.length;
+      updateTranslatorUI();
+      resetTransTimer();
+    }
+
+    function resetTransTimer() {
+      if (transCycleTimer) clearInterval(transCycleTimer);
+      transCycleTimer = setInterval(() => {
+        if (isWorldLoveScreenOpen) {
+          currentTransIdx = (currentTransIdx + 1) % worldLoveData.length;
+          updateTranslatorUI();
+        }
+      }, 2800);
+    }
+
+    function handleTranslatorClick(e) {
+      e.stopPropagation();
+      const item = worldLoveData[currentTransIdx];
+      showHeartWordToast(`${item.flag} ${item.text} — ${item.lang} (${item.pron}) 💖`);
+      shootConfetti(35);
+      nextWorldLang();
     }
 
     function showHeartWordToast(msg) {
@@ -2027,23 +2199,103 @@
       }, 2500);
     }
 
+    function spawnHeartExplosion(x, y) {
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount: 22,
+          spread: 65,
+          origin: { x: x / window.innerWidth, y: y / window.innerHeight },
+          colors: ['#fda4af', '#f43f5e', '#fbbf24', '#f5d3c3', '#e11d48']
+        });
+      }
+    }
+
+    function handleHeartStageClick(e) {
+      if (e.target.closest('button') || e.target.closest('#love-translator-card')) return;
+      spawnHeartExplosion(e.clientX, e.clientY);
+    }
+
+    function startWorldHeartCanvas() {
+      const canvas = document.getElementById('world-heart-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+
+      const particles = [];
+      const symbols = ['💖', '💕', '✨', '🌸', '❤️'];
+
+      for (let i = 0; i < 30; i++) {
+        particles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          size: Math.random() * 14 + 10,
+          speedY: -(Math.random() * 0.7 + 0.3),
+          speedX: (Math.random() - 0.5) * 0.4,
+          opacity: Math.random() * 0.5 + 0.2,
+          char: symbols[Math.floor(Math.random() * symbols.length)],
+          sway: Math.random() * 0.02
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+
+        particles.forEach(p => {
+          p.y += p.speedY;
+          p.x += Math.sin(p.y * p.sway) * 0.35 + p.speedX;
+          if (p.y < -25) {
+            p.y = height + 25;
+            p.x = Math.random() * width;
+          }
+          ctx.save();
+          ctx.globalAlpha = p.opacity;
+          ctx.font = `${p.size}px sans-serif`;
+          ctx.fillText(p.char, p.x, p.y);
+          ctx.restore();
+        });
+
+        if (isWorldLoveScreenOpen) {
+          worldCanvasAnimId = requestAnimationFrame(draw);
+        }
+      }
+
+      draw();
+    }
+
+    function stopWorldHeartCanvas() {
+      if (worldCanvasAnimId) {
+        cancelAnimationFrame(worldCanvasAnimId);
+        worldCanvasAnimId = null;
+      }
+    }
+
     function openWorldLoveScreen() {
       const screen = document.getElementById('world-love-screen');
       if (!screen) return;
       isWorldLoveScreenOpen = true;
-      renderHeartWords();
+      renderHeartBadges();
+      updateTranslatorUI();
+      resetTransTimer();
+      startWorldHeartCanvas();
+
       screen.classList.remove('hidden');
       requestAnimationFrame(() => {
         screen.classList.remove('opacity-0', 'pointer-events-none');
         screen.classList.add('opacity-100', 'pointer-events-auto');
       });
-      shootConfetti(150);
+      shootConfetti(140);
     }
 
     function closeWorldLoveScreen() {
       const screen = document.getElementById('world-love-screen');
       if (!screen) return;
       isWorldLoveScreenOpen = false;
+      stopWorldHeartCanvas();
+      if (transCycleTimer) clearInterval(transCycleTimer);
+
       screen.classList.remove('opacity-100', 'pointer-events-auto');
       screen.classList.add('opacity-0', 'pointer-events-none');
       setTimeout(() => {
