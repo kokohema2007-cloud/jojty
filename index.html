@@ -395,7 +395,7 @@
   <!-- ==================================================== -->
   <!-- 1. CINEMATIC ENTRANCE SCREEN (IMMERSIVE GATEWAY)     -->
   <!-- ==================================================== -->
-  <div id="lock-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-4 sm:p-6 bg-gradient-to-b from-[#1c030f] via-[#12020a] to-[#080104] transition-all duration-1000 overscroll-contain">
+  <div id="lock-screen" class="fixed inset-0 z-[60] flex flex-col items-center justify-center p-4 sm:p-6 bg-gradient-to-b from-[#1c030f] via-[#12020a] to-[#080104] transition-all duration-1000 overscroll-contain">
     
     <!-- Decorative Glowing Aura -->
     <div class="absolute w-[28rem] h-[28rem] rounded-full bg-wine-600/20 blur-[100px] pointer-events-none"></div>
@@ -1041,7 +1041,7 @@
   <!-- ==================================================== -->
   <!-- FULLSCREEN CINEMATIC LIGHTBOX WITH PREV/NEXT         -->
   <!-- ==================================================== -->
-  <div id="photo-lightbox" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/90 backdrop-blur-xl opacity-0 pointer-events-none transition-all duration-300 overscroll-contain select-none" onclick="closeLightbox()" role="dialog" aria-modal="true" aria-label="عرض الصورة المكبرة">
+  <div id="photo-lightbox" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/90 backdrop-blur-xl opacity-0 pointer-events-none transition-all duration-300 overscroll-contain select-none" onclick="closeLightbox()" role="dialog" aria-modal="true" aria-label="عرض الصورة المكبرة">
     
     <!-- Top Action Bar -->
     <div class="absolute top-4 inset-x-4 max-w-4xl mx-auto flex items-center justify-between z-10 pointer-events-auto">
@@ -1082,7 +1082,7 @@
   <!-- ==================================================== -->
   <!-- FULLSCREEN HEART OF "I LOVE YOU" IN WORLD LANGUAGES  -->
   <!-- ==================================================== -->
-  <div id="world-love-screen" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-cherry/95 backdrop-blur-2xl opacity-0 pointer-events-none transition-all duration-700 overscroll-contain select-none" role="dialog" aria-modal="true" aria-label="شكل قلب بكلمة بحبك بكل لغات العالم">
+  <div id="world-love-screen" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-cherry/95 backdrop-blur-2xl opacity-0 pointer-events-none transition-all duration-700 overscroll-contain select-none" role="dialog" aria-modal="true" aria-label="شكل قلب بكلمة بحبك بكل لغات العالم">
     
     <!-- Ambient Floating Orbs -->
     <div class="absolute inset-0 overflow-hidden pointer-events-none">
@@ -1314,10 +1314,11 @@
 
     // Entrance button click handler
     enterBtn.addEventListener('click', () => {
-      shootConfetti(140);
-
-      // Play first track (Stephen Sanchez - Until I Found You) starting right at 37s
-      playTrack(0, 37);
+      try {
+        shootConfetti(140);
+      } catch (e) {
+        console.warn(e);
+      }
 
       // Smooth curtain fade out
       lockScreen.classList.add('opacity-0', 'pointer-events-none');
@@ -1325,6 +1326,13 @@
         lockScreen.style.display = 'none';
         startTypewriter();
       }, 1000);
+
+      // Play first track (Stephen Sanchez - Until I Found You) starting right at 37s
+      try {
+        playTrack(0, 37);
+      } catch (err) {
+        console.warn("Audio start error:", err);
+      }
     });
 
     musicToggleBtn.addEventListener('click', () => {
@@ -1542,11 +1550,21 @@
     function openLightbox(index) {
       currentLightboxIndex = index;
       updateLightbox();
-      photoLightbox.classList.remove('opacity-0', 'pointer-events-none');
+      photoLightbox.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        photoLightbox.classList.remove('opacity-0', 'pointer-events-none');
+        photoLightbox.classList.add('opacity-100', 'pointer-events-auto');
+      });
     }
 
     function closeLightbox() {
+      photoLightbox.classList.remove('opacity-100', 'pointer-events-auto');
       photoLightbox.classList.add('opacity-0', 'pointer-events-none');
+      setTimeout(() => {
+        if (photoLightbox.classList.contains('opacity-0')) {
+          photoLightbox.classList.add('hidden');
+        }
+      }, 300);
     }
 
     function nextLightbox(e) {
@@ -2014,8 +2032,11 @@
       if (!screen) return;
       isWorldLoveScreenOpen = true;
       renderHeartWords();
-      screen.classList.remove('opacity-0', 'pointer-events-none');
-      screen.classList.add('opacity-100', 'pointer-events-auto');
+      screen.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        screen.classList.remove('opacity-0', 'pointer-events-none');
+        screen.classList.add('opacity-100', 'pointer-events-auto');
+      });
       shootConfetti(150);
     }
 
@@ -2025,6 +2046,11 @@
       isWorldLoveScreenOpen = false;
       screen.classList.remove('opacity-100', 'pointer-events-auto');
       screen.classList.add('opacity-0', 'pointer-events-none');
+      setTimeout(() => {
+        if (!isWorldLoveScreenOpen) {
+          screen.classList.add('hidden');
+        }
+      }, 700);
     }
 
     function closeLetterAndShowHeartScreen() {
