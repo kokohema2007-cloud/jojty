@@ -486,50 +486,65 @@
   </div>
 
   <!-- ==================================================== -->
-  <!-- 2. FLOATING CINEMATIC MUSIC CONTROL DOCK             -->
+  <!-- 2. FLOATING CINEMATIC MUSIC CONTROL DOCK (MINIMIZABLE)-->
   <!-- ==================================================== -->
-  <div id="music-player-widget" class="fixed z-40 max-w-[calc(100vw-2rem)] select-none" style="bottom: max(1.2rem, env(safe-area-inset-bottom, 1.2rem)); left: max(1.2rem, env(safe-area-inset-left, 1.2rem));" role="region" aria-label="مشغل الموسيقى">
-    <div class="glass-wine px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full shadow-2xl border border-roseGold/30 flex items-center gap-3">
+  <div id="music-player-widget" class="fixed z-40 select-none transition-all duration-400 ease-out" style="bottom: max(1.2rem, env(safe-area-inset-bottom, 1.2rem)); left: max(1.2rem, env(safe-area-inset-left, 1.2rem));" role="region" aria-label="مشغل الموسيقى">
+    
+    <!-- Music Dock Shell (Minimizable Pill) -->
+    <div id="music-dock-pill" class="glass-wine rounded-full shadow-2xl border border-roseGold/40 flex items-center transition-all duration-400 ease-out overflow-hidden hover:border-roseGold" title="مشغل الموسيقى 🎵 (انقري للفتح / التصغير)">
       
-      <!-- Play/Pause Button with Pulsing Heart -->
-      <button id="music-toggle-btn" class="flex items-center gap-2 group focus:outline-none focus:ring-2 focus:ring-roseGold/60 rounded-full" aria-label="تشغيل أو إيقاف الموسيقى">
-        <div id="player-heart" class="text-lg sm:text-xl text-roseGold transition-transform duration-300 group-hover:scale-125">
+      <!-- Minimized Core Handle (Always visible, pulses when playing) -->
+      <button id="dock-toggle-btn" onclick="toggleMusicDock(event)" class="flex items-center gap-2 px-3.5 py-2.5 rounded-full hover:bg-white/10 transition-colors focus:outline-none shrink-0" aria-label="فتح أو تصغير مشغل الموسيقى">
+        <div id="player-heart" class="text-lg sm:text-xl text-roseGold transition-transform duration-300 hover:scale-125">
           💖
         </div>
-        <div class="text-right">
-          <div class="text-[11px] sm:text-xs font-bold text-ivory-100 flex items-center gap-1.5 whitespace-nowrap">
-            <span id="player-track-title">🎵 Stephen Sanchez - Until I Found You</span>
-          </div>
-          <div id="music-status-text" class="text-[9px] sm:text-[10px] text-roseGold font-medium">
-            يعمل الآن 🎶
-          </div>
+        <!-- Live Equalizer Bars in the handle -->
+        <div id="music-equalizer" class="flex items-end gap-0.5 sm:gap-1 h-3.5 sm:h-4 px-0.5">
+          <span class="music-bar"></span>
+          <span class="music-bar"></span>
+          <span class="music-bar"></span>
+          <span class="music-bar"></span>
         </div>
       </button>
 
-      <!-- Track Switchers (Prev / Next) -->
-      <div class="flex items-center gap-0.5 sm:gap-1 border-r border-roseGold/20 pr-1.5">
-        <button id="prev-track-btn" class="text-roseGold/80 hover:text-ivory-100 hover:scale-115 active:scale-95 transition-all p-1 text-xs sm:text-sm focus:outline-none" aria-label="الأغنية السابقة" title="الأغنية السابقة">
-          ⏮️
+      <!-- Expandable Controls Tray (Smooth width & opacity reveal) -->
+      <div id="dock-expanded-tray" class="flex items-center gap-2 transition-all duration-400 ease-out max-w-0 opacity-0 overflow-hidden whitespace-nowrap pointer-events-none pr-0">
+        
+        <!-- Track Info & Play/Pause Button -->
+        <button id="music-toggle-btn" class="flex items-center gap-1.5 text-right focus:outline-none py-1 group" aria-label="تشغيل أو إيقاف الموسيقى" title="تشغيل / إيقاف مؤقت">
+          <div class="text-right">
+            <div class="text-[10px] sm:text-xs font-bold text-ivory-100 max-w-[125px] sm:max-w-[155px] truncate">
+              <span id="player-track-title">🎵 Stephen Sanchez - Until I Found You</span>
+            </div>
+            <div id="music-status-text" class="text-[8px] sm:text-[9px] text-roseGold font-medium">
+              يعمل الآن 🎶
+            </div>
+          </div>
         </button>
-        <button id="next-track-btn" class="text-roseGold/80 hover:text-ivory-100 hover:scale-115 active:scale-95 transition-all p-1 text-xs sm:text-sm focus:outline-none" aria-label="الأغنية التالية" title="الأغنية التالية (تبديل)">
-          ⏭️
-        </button>
-      </div>
 
-      <!-- Equalizer Bars -->
-      <div id="music-equalizer" class="flex items-end gap-0.5 sm:gap-1 h-4 sm:h-5 px-1 border-r border-roseGold/20 pr-2">
-        <span class="music-bar"></span>
-        <span class="music-bar"></span>
-        <span class="music-bar"></span>
-        <span class="music-bar"></span>
-      </div>
+        <!-- Track Switchers (Prev / Next) -->
+        <div class="flex items-center gap-0.5 border-r border-roseGold/20 pr-1.5">
+          <button id="prev-track-btn" class="text-roseGold/80 hover:text-ivory-100 hover:scale-115 active:scale-95 transition-all p-1 text-xs focus:outline-none" aria-label="الأغنية السابقة" title="الأغنية السابقة">
+            ⏮️
+          </button>
+          <button id="next-track-btn" class="text-roseGold/80 hover:text-ivory-100 hover:scale-115 active:scale-95 transition-all p-1 text-xs focus:outline-none" aria-label="الأغنية التالية" title="الأغنية التالية">
+            ⏭️
+          </button>
+        </div>
 
-      <!-- Volume & Mute Control -->
-      <div class="flex items-center gap-1.5 pr-1 border-r border-roseGold/20">
-        <button id="mute-toggle-btn" class="text-roseGold hover:text-ivory-100 transition-colors p-1 text-sm focus:outline-none" aria-label="كتم أو تشغيل الصوت" title="كتم / تشغيل">
-          <span id="volume-icon">🔊</span>
+        <!-- Volume & Mute Control -->
+        <div class="flex items-center gap-1 border-r border-roseGold/20 pr-1.5">
+          <button id="mute-toggle-btn" class="text-roseGold hover:text-ivory-100 transition-colors p-0.5 text-xs focus:outline-none" aria-label="كتم أو تشغيل الصوت" title="كتم / تشغيل">
+            <span id="volume-icon">🔊</span>
+          </button>
+          <input id="volume-slider" type="range" min="0" max="1" step="0.05" value="0.8" class="w-10 sm:w-14 h-1 bg-wine-800 rounded-lg appearance-none cursor-pointer accent-[#e0a384]" aria-label="مستوى الصوت" title="التحكم في الصوت">
+        </div>
+
+        <!-- Collapse Minimizing Button -->
+        <button id="dock-collapse-btn" onclick="toggleMusicDock(event, false)" class="text-roseGold/60 hover:text-ivory-100 p-1 text-xs rounded-full hover:bg-white/10 transition-colors focus:outline-none ml-1" title="تصغير البار" aria-label="تصغير مشغل الموسيقى">
+          ✕
         </button>
-        <input id="volume-slider" type="range" min="0" max="1" step="0.05" value="0.8" class="w-12 sm:w-16 h-1 bg-wine-800 rounded-lg appearance-none cursor-pointer accent-[#e0a384]" aria-label="مستوى الصوت" title="التحكم في الصوت">
+
       </div>
 
     </div>
@@ -1471,6 +1486,42 @@
         playPrevTrack();
       });
     }
+
+    /* Minimizable Floating Music Dock Logic */
+    let isMusicDockExpanded = false;
+    const dockExpandedTray = document.getElementById('dock-expanded-tray');
+    const musicDockPill = document.getElementById('music-dock-pill');
+
+    function toggleMusicDock(e, forceState = null) {
+      if (e) e.stopPropagation();
+      isMusicDockExpanded = (forceState !== null) ? forceState : !isMusicDockExpanded;
+
+      if (!dockExpandedTray) return;
+
+      if (isMusicDockExpanded) {
+        // Expand to moderate elegant width
+        dockExpandedTray.classList.remove('max-w-0', 'opacity-0', 'pointer-events-none', 'pr-0');
+        dockExpandedTray.classList.add('max-w-[360px]', 'opacity-100', 'pointer-events-auto', 'pr-3');
+        if (musicDockPill) {
+          musicDockPill.classList.add('shadow-glow-gold');
+        }
+      } else {
+        // Collapse back to minimized pill
+        dockExpandedTray.classList.remove('max-w-[360px]', 'opacity-100', 'pointer-events-auto', 'pr-3');
+        dockExpandedTray.classList.add('max-w-0', 'opacity-0', 'pointer-events-none', 'pr-0');
+        if (musicDockPill) {
+          musicDockPill.classList.remove('shadow-glow-gold');
+        }
+      }
+    }
+
+    // Clicking anywhere outside the music player widget collapses it smoothly
+    document.addEventListener('click', (e) => {
+      const widget = document.getElementById('music-player-widget');
+      if (isMusicDockExpanded && widget && !widget.contains(e.target)) {
+        toggleMusicDock(null, false);
+      }
+    });
 
 
     /* ===================================================
