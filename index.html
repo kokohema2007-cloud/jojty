@@ -389,8 +389,8 @@
   <!-- Background Canvas for Floating Rose Petals & Golden Embers -->
   <canvas id="bg-canvas" class="fixed inset-0 pointer-events-none z-0 w-full h-full"></canvas>
 
-  <!-- Background Music Audio Element (Starts at 28s) -->
-  <audio id="bg-music" src="./song.mp3" loop preload="auto"></audio>
+  <!-- Background Music Audio Element (Continuous Playlist) -->
+  <audio id="bg-music" src="./song.mp3" preload="auto"></audio>
 
   <!-- ==================================================== -->
   <!-- 1. CINEMATIC ENTRANCE SCREEN (IMMERSIVE GATEWAY)     -->
@@ -452,13 +452,23 @@
         </div>
         <div class="text-right">
           <div class="text-[11px] sm:text-xs font-bold text-ivory-100 flex items-center gap-1.5 whitespace-nowrap">
-            <span>🎵 Adele - Lovesong</span>
+            <span id="player-track-title">🎵 Adele - Lovesong</span>
           </div>
           <div id="music-status-text" class="text-[9px] sm:text-[10px] text-roseGold font-medium">
             يعمل الآن 🎶
           </div>
         </div>
       </button>
+
+      <!-- Track Switchers (Prev / Next) -->
+      <div class="flex items-center gap-0.5 sm:gap-1 border-r border-roseGold/20 pr-1.5">
+        <button id="prev-track-btn" class="text-roseGold/80 hover:text-ivory-100 hover:scale-115 active:scale-95 transition-all p-1 text-xs sm:text-sm focus:outline-none" aria-label="الأغنية السابقة" title="الأغنية السابقة">
+          ⏮️
+        </button>
+        <button id="next-track-btn" class="text-roseGold/80 hover:text-ivory-100 hover:scale-115 active:scale-95 transition-all p-1 text-xs sm:text-sm focus:outline-none" aria-label="الأغنية التالية" title="الأغنية التالية (تبديل)">
+          ⏭️
+        </button>
+      </div>
 
       <!-- Equalizer Bars -->
       <div id="music-equalizer" class="flex items-end gap-0.5 sm:gap-1 h-4 sm:h-5 px-1 border-r border-roseGold/20 pr-2">
@@ -1065,7 +1075,7 @@
   <!-- ==================================================== -->
   <script>
     /* ===================================================
-       1. AUDIO MANAGEMENT WITH VOLUME & SESSION STORAGE
+       1. AUDIO MANAGEMENT WITH PLAYLIST & VOLUME CONTROL
        =================================================== */
     const bgMusic = document.getElementById('bg-music');
     const enterBtn = document.getElementById('enter-btn');
@@ -1077,6 +1087,82 @@
     const musicStatusText = document.getElementById('music-status-text');
     const musicEqualizer = document.getElementById('music-equalizer');
     const playerHeart = document.getElementById('player-heart');
+    const playerTrackTitle = document.getElementById('player-track-title');
+    const nextTrackBtn = document.getElementById('next-track-btn');
+    const prevTrackBtn = document.getElementById('prev-track-btn');
+
+    // Dual-song romantic playlist
+    const playlist = [
+      {
+        title: "Adele - Lovesong",
+        src: "./song.mp3",
+        initialStart: 28 // starts right where Adele begins singing
+      },
+      {
+        title: "Stephen Sanchez - Until I Found You",
+        src: "./song2.mp3",
+        initialStart: 0
+      }
+    ];
+
+    let currentTrackIndex = 0;
+
+    function updateTrackUI() {
+      const track = playlist[currentTrackIndex];
+      if (playerTrackTitle) {
+        playerTrackTitle.textContent = `🎵 ${track.title}`;
+      }
+    }
+
+    function playTrack(index, startTime = 0) {
+      if (!bgMusic) return;
+      currentTrackIndex = index;
+      const track = playlist[currentTrackIndex];
+      updateTrackUI();
+
+      bgMusic.src = track.src;
+
+      const attemptPlay = () => {
+        try {
+          if (startTime > 0) bgMusic.currentTime = startTime;
+        } catch (e) {}
+
+        bgMusic.play().then(() => {
+          updateMusicPlayerUI(true);
+        }).catch(err => {
+          console.warn("Audio play blocked or error:", err);
+          updateMusicPlayerUI(false);
+        });
+      };
+
+      if (startTime > 0) {
+        bgMusic.addEventListener('loadedmetadata', () => {
+          try { bgMusic.currentTime = startTime; } catch (e) {}
+        }, { once: true });
+        bgMusic.addEventListener('canplay', () => {
+          try { bgMusic.currentTime = startTime; } catch (e) {}
+        }, { once: true });
+      }
+
+      attemptPlay();
+    }
+
+    function playNextTrack() {
+      const nextIndex = (currentTrackIndex + 1) % playlist.length;
+      playTrack(nextIndex, 0);
+    }
+
+    function playPrevTrack() {
+      const prevIndex = (currentTrackIndex - 1 + playlist.length) % playlist.length;
+      playTrack(prevIndex, 0);
+    }
+
+    // Automatically transition to next song when current song finishes
+    if (bgMusic) {
+      bgMusic.addEventListener('ended', () => {
+        playNextTrack();
+      });
+    }
 
     // Restore saved volume or default to 0.8
     const savedVolume = sessionStorage.getItem('bg_volume');
@@ -1141,29 +1227,8 @@
     enterBtn.addEventListener('click', () => {
       shootConfetti(140);
 
-      // Play audio starting right at 28s where Adele starts singing
-      if (bgMusic) {
-        try {
-          bgMusic.currentTime = 28;
-        } catch (e) {}
-
-        const ensureTime28 = () => {
-          try { bgMusic.currentTime = 28; } catch(e){}
-        };
-
-        if (bgMusic.readyState < 1) {
-          bgMusic.addEventListener('loadedmetadata', ensureTime28, { once: true });
-          bgMusic.addEventListener('canplay', ensureTime28, { once: true });
-        }
-
-        bgMusic.play().then(() => {
-          try { bgMusic.currentTime = 28; } catch(e){}
-          updateMusicPlayerUI(true);
-        }).catch(err => {
-          console.warn("Audio autoplay blocked:", err);
-          updateMusicPlayerUI(false);
-        });
-      }
+      // Play first track starting right at 28s where Adele starts singing
+      playTrack(0, 28);
 
       // Smooth curtain fade out
       lockScreen.classList.add('opacity-0', 'pointer-events-none');
@@ -1184,6 +1249,20 @@
         updateMusicPlayerUI(false);
       }
     });
+
+    if (nextTrackBtn) {
+      nextTrackBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        playNextTrack();
+      });
+    }
+
+    if (prevTrackBtn) {
+      prevTrackBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        playPrevTrack();
+      });
+    }
 
 
     /* ===================================================
