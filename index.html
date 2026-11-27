@@ -389,8 +389,8 @@
   <!-- Background Canvas for Floating Rose Petals & Golden Embers -->
   <canvas id="bg-canvas" class="fixed inset-0 pointer-events-none z-0 w-full h-full"></canvas>
 
-  <!-- Background Music Audio Element (Continuous Playlist) -->
-  <audio id="bg-music" src="./song.mp3" preload="auto"></audio>
+  <!-- Background Music Audio Element (Continuous Playlist - Starts with Stephen Sanchez) -->
+  <audio id="bg-music" src="./song2.mp3" preload="auto"></audio>
 
   <!-- ==================================================== -->
   <!-- 1. CINEMATIC ENTRANCE SCREEN (IMMERSIVE GATEWAY)     -->
@@ -452,7 +452,7 @@
         </div>
         <div class="text-right">
           <div class="text-[11px] sm:text-xs font-bold text-ivory-100 flex items-center gap-1.5 whitespace-nowrap">
-            <span id="player-track-title">🎵 Adele - Lovesong</span>
+            <span id="player-track-title">🎵 Stephen Sanchez - Until I Found You</span>
           </div>
           <div id="music-status-text" class="text-[9px] sm:text-[10px] text-roseGold font-medium">
             يعمل الآن 🎶
@@ -967,6 +967,11 @@
     <section id="letter-section" class="scroll-mt-24 transition-all duration-1000 hidden opacity-0 translate-y-8 pointer-events-none">
       <div class="max-w-3xl mx-auto parchment-card p-6 sm:p-12 md:p-14 rounded-3xl shadow-parchment relative overflow-hidden">
         
+        <!-- Quick Close Button for Letter -->
+        <button onclick="closeLetterAndShowHeartScreen()" class="absolute top-4 left-4 sm:top-6 sm:left-6 text-wine-900/60 hover:text-wine-950 bg-wine-900/5 hover:bg-wine-900/15 rounded-full w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center text-lg transition-all border border-wine-900/20 z-20 focus:outline-none" title="إغلاق الرسالة ومفاجأتك التالية 💖" aria-label="إغلاق الرسالة">
+          ✕
+        </button>
+
         <!-- Wax Seal Monogram Top Accent -->
         <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-6 rounded-full bg-gradient-to-tr from-wine-900 via-wine-700 to-roseGold-dark flex items-center justify-center text-3xl sm:text-4xl shadow-xl border-2 border-roseGold text-ivory-100 animate-pulse">
           💌
@@ -1006,6 +1011,10 @@
 
         <!-- Letter Footer Action Controls -->
         <div id="letter-actions" class="mt-8 pt-6 border-t border-roseGold/30 flex items-center justify-center gap-3 flex-wrap opacity-0 transition-opacity duration-700">
+          <button id="close-letter-heart-btn" onclick="closeLetterAndShowHeartScreen()" class="px-6 py-2.5 rounded-full bg-gradient-to-r from-wine-700 via-wine-600 to-roseGold-deep text-ivory-100 text-xs sm:text-sm font-bold shadow-xl hover:scale-105 active:scale-95 transition-all inline-flex items-center gap-2 border border-roseGold/40 animate-pulse">
+            <span>إغلاق الرسالة ومفاجأتك التالية 💖</span>
+            <span>✨</span>
+          </button>
           <button onclick="replayLetterTypewriter()" class="px-4 py-2 rounded-full bg-wine-900/10 hover:bg-wine-900/20 text-wine-900 text-xs sm:text-sm font-bold border border-wine-900/30 transition-all inline-flex items-center gap-1.5">
             <span>🔄</span>
             <span>إعادة تشغيل الكتابة</span>
@@ -1071,6 +1080,86 @@
 
 
   <!-- ==================================================== -->
+  <!-- FULLSCREEN HEART OF "I LOVE YOU" IN WORLD LANGUAGES  -->
+  <!-- ==================================================== -->
+  <div id="world-love-screen" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-cherry/95 backdrop-blur-2xl opacity-0 pointer-events-none transition-all duration-700 overscroll-contain select-none" role="dialog" aria-modal="true" aria-label="شكل قلب بكلمة بحبك بكل لغات العالم">
+    
+    <!-- Ambient Floating Orbs -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+      <div class="absolute top-1/4 left-1/4 w-80 sm:w-96 h-80 sm:h-96 bg-wine-600/25 rounded-full blur-3xl animate-pulse"></div>
+      <div class="absolute bottom-1/4 right-1/4 w-80 sm:w-96 h-80 sm:h-96 bg-roseGold/20 rounded-full blur-3xl animate-pulse" style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- Top Action Bar -->
+    <div class="absolute top-4 inset-x-4 max-w-5xl mx-auto flex items-center justify-between z-30 pointer-events-auto">
+      <div class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-wine-950/85 border border-roseGold/40 text-roseGold text-xs sm:text-sm font-bold shadow-xl backdrop-blur-md">
+        <span>🌍</span>
+        <span>بكل لغات العالم.. بحبك</span>
+        <span>💖</span>
+      </div>
+      <button onclick="closeWorldLoveScreen()" class="text-ivory-100 bg-white/10 hover:bg-white/25 rounded-full w-10 h-10 flex items-center justify-center text-xl transition-all border border-white/20 focus:outline-none" title="إغلاق (Esc)" aria-label="إغلاق">
+        ✕
+      </button>
+    </div>
+
+    <!-- Main Heart Display Area -->
+    <div class="relative w-full max-w-3xl flex flex-col items-center justify-center pointer-events-auto" onclick="event.stopPropagation()">
+      
+      <!-- Interactive Heart Words Cloud Wrapper -->
+      <div id="heart-words-wrapper" class="relative w-[340px] h-[340px] sm:w-[520px] sm:h-[520px] md:w-[600px] md:h-[600px] flex items-center justify-center my-auto">
+        
+        <!-- SVG Heart Subtle Glow Track -->
+        <svg viewBox="0 0 500 500" class="absolute inset-0 w-full h-full pointer-events-none drop-shadow-[0_0_35px_rgba(224,163,132,0.35)]">
+          <path d="M 250,425 C 130,325 35,245 35,145 C 35,75 88,30 160,30 C 205,30 238,55 250,85 C 262,55 295,30 340,30 C 412,30 465,75 465,145 C 465,245 370,325 250,425 Z" 
+                fill="rgba(42, 6, 21, 0.45)" 
+                stroke="url(#heartWordGoldGrad)" 
+                stroke-width="2" 
+                stroke-dasharray="6 6" />
+          <defs>
+            <linearGradient id="heartWordGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f5d3c3" />
+              <stop offset="50%" stop-color="#e0a384" />
+              <stop offset="100%" stop-color="#9c5938" />
+            </linearGradient>
+          </defs>
+        </svg>
+
+        <!-- Positioned Love Words in All Languages (Rendered dynamically) -->
+        <div id="heart-words-container" class="absolute inset-0 pointer-events-auto"></div>
+
+        <!-- Heart Centerpiece Message -->
+        <div class="relative z-20 text-center px-4 py-3.5 sm:px-6 sm:py-4 rounded-3xl bg-wine-950/90 backdrop-blur-md border border-roseGold/50 shadow-2xl animate-pulse max-w-[220px] sm:max-w-[300px] select-none pointer-events-none">
+          <div class="text-xl sm:text-3xl md:text-4xl font-bold font-serif text-ivory-100 drop-shadow-[0_0_15px_rgba(244,63,94,0.9)] leading-tight">
+            بحبك يا جوجتي 💖
+          </div>
+          <p class="text-[10px] sm:text-xs text-roseGold font-semibold mt-1 tracking-wide">
+            بكل لغات العالم.. وإلى الأبد ♾️✨
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Toast for Tapped Language -->
+      <div id="heart-word-toast" class="opacity-0 transition-opacity duration-300 text-xs sm:text-sm font-bold text-ivory-100 bg-wine-900/90 px-4 py-1.5 rounded-full border border-roseGold/40 shadow-lg mb-3 pointer-events-none">
+        بحبك 💖
+      </div>
+
+      <!-- Bottom Controls -->
+      <div class="flex items-center justify-center gap-3 flex-wrap z-30">
+        <button onclick="closeWorldLoveScreen()" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-wine-700 via-wine-600 to-roseGold-deep text-ivory-100 font-bold text-xs sm:text-sm shadow-xl hover:scale-105 active:scale-95 transition-all border border-roseGold/40">
+          <span>العودة للموقع 🌸</span>
+        </button>
+        <button onclick="readLetterAgain()" class="px-5 py-2.5 rounded-full bg-wine-900/80 hover:bg-wine-800 text-roseGold font-semibold text-xs sm:text-sm border border-roseGold/30 transition-all">
+          <span>💌 قراءة الرسالة مرة أخرى</span>
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ==================================================== -->
   <!-- JAVASCRIPT LOGIC & MOTION ENGINE                     -->
   <!-- ==================================================== -->
   <script>
@@ -1091,17 +1180,17 @@
     const nextTrackBtn = document.getElementById('next-track-btn');
     const prevTrackBtn = document.getElementById('prev-track-btn');
 
-    // Dual-song romantic playlist
+    // Dual-song romantic playlist (Stephen Sanchez starts first at 37s)
     const playlist = [
+      {
+        title: "Stephen Sanchez - Until I Found You",
+        src: "./song2.mp3",
+        initialStart: 37 // starts right at second 37
+      },
       {
         title: "Adele - Lovesong",
         src: "./song.mp3",
         initialStart: 28 // starts right where Adele begins singing
-      },
-      {
-        title: "Stephen Sanchez - Until I Found You",
-        src: "./song2.mp3",
-        initialStart: 0
       }
     ];
 
@@ -1227,8 +1316,8 @@
     enterBtn.addEventListener('click', () => {
       shootConfetti(140);
 
-      // Play first track starting right at 28s where Adele starts singing
-      playTrack(0, 28);
+      // Play first track (Stephen Sanchez - Until I Found You) starting right at 37s
+      playTrack(0, 37);
 
       // Smooth curtain fade out
       lockScreen.classList.add('opacity-0', 'pointer-events-none');
@@ -1612,6 +1701,10 @@
         className: "text-base sm:text-xl text-wine-950 leading-loose mb-4"
       },
       {
+        text: "اتمني تكوني حاسه بحبي ليكي الي ملهوش حدود ولا نهايه اتعلمت الحب معاكي اول لحظات حلوه كانت معاكي اول دقه قلب كانت معاكي اول مره احس فيها اني مبسوط مع حد بجد بجد كانت انتي عايزك تفضلي جنبي العمر كله محتاجك جنبي علي طول نحقق سوا طموحتنا و احلامنا و نعيش احلي ايامنا سوا , حقيقي يا جوجتي بحبك من كل قلبي ربنا يخليكي ليا العمر كله و ميحرمنيش من الضحكه العسوله دي بحبك بحبك بحبكككك ❤❤❤❤",
+        className: "text-base sm:text-xl text-wine-900 font-semibold leading-loose mb-4 bg-roseGold/10 p-4 sm:p-5 rounded-2xl border border-roseGold/30 shadow-inner"
+      },
+      {
         text: "كل سنة وإنتي حبيبتي، وصحبتي، وأجمل حاجة حصلتلي.. بحبك أوي 💖",
         className: "font-bold text-lg sm:text-2xl text-wine-700 pt-3 border-t border-roseGold/30 leading-relaxed"
       }
@@ -1622,6 +1715,8 @@
     let currentCharIdx = 0;
     let isLetterTyping = false;
     let letterTypingCompleted = false;
+    let autoOpenHeartTimer = null;
+    let letterManuallyClosed = false;
 
     function getOrCreateQuillCursor() {
       let cursor = document.getElementById('typewriter-quill');
@@ -1641,6 +1736,11 @@
         clearTimeout(letterTypewriterTimer);
         letterTypewriterTimer = null;
       }
+      if (autoOpenHeartTimer) {
+        clearTimeout(autoOpenHeartTimer);
+        autoOpenHeartTimer = null;
+      }
+      letterManuallyClosed = false;
 
       isLetterTyping = true;
       letterTypingCompleted = false;
@@ -1707,11 +1807,11 @@
         }
 
         const nextChar = charArray[currentCharIdx - 1];
-        let delay = 36; // balanced moderate speed
+        let delay = 32; // balanced moderate speed
         if (nextChar === ' ') {
-          delay = 24;
-        } else if (nextChar === '،' || nextChar === '.' || nextChar === '!' || nextChar === '؟') {
-          delay = 180;
+          delay = 20;
+        } else if (nextChar === '،' || nextChar === '.' || nextChar === '!' || nextChar === '؟' || nextChar === ',') {
+          delay = 140;
         }
 
         letterTypewriterTimer = setTimeout(typeLetterStep, delay);
@@ -1719,7 +1819,7 @@
         // Finished current paragraph, pause briefly before next paragraph
         currentParaIdx++;
         currentCharIdx = 0;
-        letterTypewriterTimer = setTimeout(typeLetterStep, 300);
+        letterTypewriterTimer = setTimeout(typeLetterStep, 280);
       }
     }
 
@@ -1753,6 +1853,14 @@
       if (actions) actions.classList.remove('opacity-0');
 
       shootConfetti(100);
+
+      // Auto open World Love Heart Screen after reading pause
+      if (autoOpenHeartTimer) clearTimeout(autoOpenHeartTimer);
+      autoOpenHeartTimer = setTimeout(() => {
+        if (!isWorldLoveScreenOpen && !letterManuallyClosed) {
+          closeLetterAndShowHeartScreen();
+        }
+      }, 5500);
     }
 
     function skipLetterTypewriter() {
@@ -1777,6 +1885,183 @@
 
       finishLetterTypewriter();
     }
+
+    /* ===================================================
+       9. WORLD LOVE HEART SCREEN ENGINE ("بحبك" بكل اللغات)
+       =================================================== */
+    const worldLoveWords = [
+      { text: "بحبك", lang: "عربي" },
+      { text: "أحبك", lang: "فصحى" },
+      { text: "I Love You", lang: "English" },
+      { text: "Je t'aime", lang: "Français" },
+      { text: "Te amo", lang: "Español" },
+      { text: "Ti amo", lang: "Italiano" },
+      { text: "Ich liebe dich", lang: "Deutsch" },
+      { text: "Eu te amo", lang: "Português" },
+      { text: "Seni seviyorum", lang: "Türkçe" },
+      { text: "Я тебя люблю", lang: "Русский" },
+      { text: "사랑해", lang: "한국어" },
+      { text: "愛してる", lang: "日本語" },
+      { text: "我爱你", lang: "中文" },
+      { text: "Σ' αγαπώ", lang: "Ελληνικά" },
+      { text: "Ik hou van jou", lang: "Nederlands" },
+      { text: "Kocham cię", lang: "Polski" },
+      { text: "Jag älskar dig", lang: "Svenska" },
+      { text: "Mahal kita", lang: "Tagalog" },
+      { text: "Anh yêu em", lang: "Tiếng Việt" },
+      { text: "Miluji tě", lang: "Čeština" },
+      { text: "Szeretlek", lang: "Magyar" },
+      { text: "Te iubesc", lang: "Română" },
+      { text: "Jeg elsker deg", lang: "Norsk" },
+      { text: "Minä rakastan sinua", lang: "Suomi" },
+      { text: "Nakupenda", lang: "Kiswahili" },
+      { text: "Aku cinta kamu", lang: "Bahasa Indonesia" },
+      { text: "Я тебе кохаю", lang: "Українська" },
+      { text: "T'estimo", lang: "Català" },
+      { text: "Aloha wau iā 'oe", lang: "Hawaiian" },
+      { text: "دوستت دارم", lang: "فارسی" },
+      { text: "Obicham te", lang: "Български" },
+      { text: "Volim te", lang: "Hrvatski" },
+      { text: "Te quiero", lang: "Español" },
+      { text: "Mon amour", lang: "Français" },
+      { text: "Amore mio", lang: "Italiano" },
+      { text: "بحبك أوي", lang: "مصري" },
+      { text: "يا نبض قلبي", lang: "عربي" },
+      { text: "يا روحي", lang: "عربي" },
+      { text: "يا عيوني", lang: "عربي" },
+      { text: "يا نور عيني", lang: "عربي" },
+      { text: "Soulmate", lang: "English" },
+      { text: "Forever & Always", lang: "English" },
+      { text: "أميرتي", lang: "عربي" },
+      { text: "أجمل صدفة", lang: "عربي" }
+    ];
+
+    let isWorldLoveScreenOpen = false;
+    let heartWordsRendered = false;
+
+    function renderHeartWords() {
+      if (heartWordsRendered) return;
+      const container = document.getElementById('heart-words-container');
+      if (!container) return;
+      heartWordsRendered = true;
+      container.innerHTML = '';
+
+      const totalWords = worldLoveWords.length;
+      const colors = ['#ffffff', '#f5d3c3', '#fda4af', '#fbcfe8', '#fecdd3', '#e0a384'];
+
+      worldLoveWords.forEach((item, index) => {
+        let R, t;
+        if (index < 24) {
+          R = 43;
+          t = index * (2 * Math.PI / 24);
+        } else if (index < 38) {
+          R = 29;
+          t = (index - 24) * (2 * Math.PI / 14);
+        } else {
+          R = 18;
+          t = (index - 38) * (2 * Math.PI / (totalWords - 38));
+        }
+
+        // Heart Parametric Equation:
+        // x = 16 * sin^3(t)
+        // y = -(13*cos(t) - 5*cos(2t) - 2*cos(3t) - cos(4t))
+        const x = 16 * Math.pow(Math.sin(t), 3);
+        const y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+
+        // Normalize and position:
+        const left = 50 + (x / 16) * R * 0.95;
+        const top = 48 + ((y + 2) / 16) * R * 0.95;
+
+        const color = colors[index % colors.length];
+        const delay = (index * 0.12).toFixed(2);
+
+        const wordEl = document.createElement('div');
+        wordEl.className = 'absolute cursor-pointer transition-all duration-300 font-bold select-none drop-shadow-md hover:scale-135 hover:z-30 hover:drop-shadow-[0_0_12px_#fff]';
+        wordEl.style.left = `${left.toFixed(2)}%`;
+        wordEl.style.top = `${top.toFixed(2)}%`;
+        wordEl.style.transform = 'translate(-50%, -50%)';
+        wordEl.style.color = color;
+        wordEl.style.fontSize = R > 35 ? 'clamp(10px, 2.2vw, 15px)' : 'clamp(9px, 1.8vw, 13px)';
+        wordEl.style.animation = `pulse 3s ease-in-out ${delay}s infinite alternate`;
+
+        wordEl.textContent = item.text;
+        wordEl.title = `${item.lang}: ${item.text}`;
+
+        wordEl.addEventListener('click', (e) => {
+          e.stopPropagation();
+          showHeartWordToast(`${item.text} — ${item.lang} 💖`);
+          shootConfetti(45);
+        });
+
+        container.appendChild(wordEl);
+      });
+    }
+
+    function showHeartWordToast(msg) {
+      const toast = document.getElementById('heart-word-toast');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2500);
+    }
+
+    function openWorldLoveScreen() {
+      const screen = document.getElementById('world-love-screen');
+      if (!screen) return;
+      isWorldLoveScreenOpen = true;
+      renderHeartWords();
+      screen.classList.remove('opacity-0', 'pointer-events-none');
+      screen.classList.add('opacity-100', 'pointer-events-auto');
+      shootConfetti(150);
+    }
+
+    function closeWorldLoveScreen() {
+      const screen = document.getElementById('world-love-screen');
+      if (!screen) return;
+      isWorldLoveScreenOpen = false;
+      screen.classList.remove('opacity-100', 'pointer-events-auto');
+      screen.classList.add('opacity-0', 'pointer-events-none');
+    }
+
+    function closeLetterAndShowHeartScreen() {
+      letterManuallyClosed = true;
+      if (autoOpenHeartTimer) clearTimeout(autoOpenHeartTimer);
+
+      const letterSec = document.getElementById('letter-section');
+      if (letterSec) {
+        letterSec.classList.add('opacity-0', 'translate-y-8');
+        setTimeout(() => {
+          letterSec.classList.add('hidden');
+        }, 600);
+      }
+      setTimeout(() => {
+        openWorldLoveScreen();
+      }, 400);
+    }
+
+    function readLetterAgain() {
+      closeWorldLoveScreen();
+      letterManuallyClosed = false;
+      const letterSec = document.getElementById('letter-section');
+      if (letterSec) {
+        letterSec.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          letterSec.classList.remove('opacity-0', 'translate-y-8', 'pointer-events-none');
+          letterSec.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+          letterSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (isWorldLoveScreenOpen && e.key === 'Escape') {
+        closeWorldLoveScreen();
+      }
+    });
 
     /* ===================================================
        8. OPTIONAL MICROPHONE BLOW DETECTION
